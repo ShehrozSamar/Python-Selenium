@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Timer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        #task-form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+        #task-form input[type="text"] {
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        #task-form button {
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+        #tasks {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f2f2f2;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .task button {
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+        #progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        #progress div {
+            padding: 1rem;
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Task Timer</h1>
+    <form id="task-form">
+        <input type="text" id="task-input" placeholder="Add a task...">
+        <button type="submit">Add Task</button>
+    </form>
+    <ul id="tasks"></ul>
+    <div id="progress">
+        <div>Weekly Progress: <span id="weekly-progress">0%</span></div>
+        <div>Monthly Progress: <span id="monthly-progress">0%</span></div>
+    </div>
+    <script>
+        const taskInput = document.getElementById('task-input');
+        const tasksList = document.getElementById('tasks');
+        const weeklyProgress = document.getElementById('weekly-progress');
+        const monthlyProgress = document.getElementById('monthly-progress');
+
+        let tasks = [];
+        let weeklyCompletedTasks = 0;
+        let monthlyCompletedTasks = 0;
+
+        function addTask(task) {
+            const taskElement = document.createElement('li');
+            taskElement.classList.add('task');
+
+            const taskName = document.createElement('span');
+            taskName.textContent = task.name;
+            taskElement.appendChild(taskName);
+
+            const taskTimer = document.createElement('span');
+            taskTimer.textContent = '0s';
+            taskElement.appendChild(taskTimer);
+
+            const taskCompleteButton = document.createElement('button');
+            taskCompleteButton.textContent = 'Complete';
+            taskCompleteButton.addEventListener('click', () => {
+                task.completed = true;
+                taskElement.remove();
+                updateProgress();
+            });
+            taskElement.appendChild(taskCompleteButton);
+
+            tasksList.appendChild(taskElement);
+
+            tasks.push(task);
+        }
+
+        function updateProgress() {
+            weeklyCompletedTasks = tasks.filter(task => task.completed && task.dateAdded >= new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)).length;
+            monthlyCompletedTasks = tasks.filter(task => task.completed && task.dateAdded >= new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)).length;
+
+            weeklyProgress.textContent = `${Math.round(weeklyCompletedTasks / tasks.length * 100)}%`;
+            monthlyProgress.textContent = `${Math.round(monthlyCompletedTasks / tasks.length * 100)}%`;
+        }
+
+        document.getElementById('task-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (taskInput.value.trim()) {
+                addTask({
+                    name: taskInput.value.trim(),
+                    completed: false,
+                    dateAdded: new Date()
+                });
+                taskInput.value = '';
+            }
+        });
+
+        setInterval(() => {
+            tasks.forEach(task => {
+                if (!task.completed) {
+                    const taskTimer = taskElement.querySelector('span:last-child');
+                    taskTimer.textContent = `${(new Date() - task.dateAdded) / 1000}s`;
+                }
+            });
+            updateProgress();
+        }, 1000);
+    </script>
+</body>
+</html>
