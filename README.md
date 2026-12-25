@@ -1,29 +1,30 @@
 # Python-Selenium
 
-Browser automation practice scripts using Selenium WebDriver with Python.
+Browser automation practice scripts using Selenium WebDriver with Python - login flows, checkboxes, screenshots, file handling, pytest and WhatsApp/web automation experiments.
 
-## Scripts
+## Examples in this repo
 
-- `google_search.py` — automate a Google search
-- `login_test.py` — automate a login flow
-- `form_fill.py` — fill and submit a web form
-- `dropdown_test.py` — interact with dropdowns
-- `scroll_test.py` — scroll a page programmatically
-- `screenshot.py` — capture a page screenshot
-- `data_extract.py` — extract data from a web page
+- `checkbox.py`, `email_checkbox.py` - interacting with checkboxes
+- `screenshot_in_Selenium.py` - capturing screenshots
+- `pytest_module.py` - pytest practice
+- `search_anything.py` - searching in the browser
+- `banking.py` - banking site automation practice
+- `file_handling.py` and related files - file handling with automation
+
+Many files are learning/practice scripts from different sessions, so naming is informal.
 
 ## Setup
 
 ```bash
-pip install selenium
+pip install selenium pytest
 ```
 
-You also need a browser (e.g. Chrome) and its matching WebDriver available on your PATH.
+You also need a browser (Chrome/Edge/Firefox) and its matching WebDriver.
 
 ## Usage
 
 ```bash
-python3 google_search.py
+python3 checkbox.py
 ```
 
 > Note: keep credentials in environment variables, never hard-coded in scripts, and avoid committing personal data files or screenshots containing private information.
@@ -32,3 +33,4 @@ python3 google_search.py
 
 - Python 3
 - Selenium WebDriver
+- pytest
