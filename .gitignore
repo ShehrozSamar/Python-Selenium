@@ -6,3 +6,23 @@ venv/
 screenshots/
 *.db
 .DS_Store
+
+# Personal data and practice artifacts
+contact*.csv
+numbers.xlsx
+*.xlsx
+*~
+*screenshot*.png
+
+
+
+
+
+
+
+
+
+
+
+
+
