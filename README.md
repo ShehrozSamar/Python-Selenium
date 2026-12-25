@@ -4,19 +4,24 @@ Browser automation practice scripts using Selenium WebDriver with Python - login
 
 ## Examples in this repo
 
-- `checkbox.py`, `email_checkbox.py` - interacting with checkboxes
+- `checkbox.py`, `email_checkbox_click_task.py` - interacting with checkboxes
 - `screenshot_in_Selenium.py` - capturing screenshots
 - `pytest_module.py` - pytest practice
 - `search_anything.py` - searching in the browser
-- `banking.py` - banking site automation practice
+- `bankingappp.py` - banking site automation practice
 - `file_handling.py` and related files - file handling with automation
+- `instagram_login_selenium.py`, `instagram_auto_post.py`, `instagram_post_caption.py` - Instagram automation practice
+- `alnafi_login_selenium.py` - alnafi.com login practice
+- `rediff_links_scraper.py` - scraping links from a page
+- `scheduled_email_sender.py` - scheduled email sending
+- `check_whatsapp_working_links.py` - checking WhatsApp links
 
-Many files are learning/practice scripts from different sessions, so naming is informal.
+Many files are learning/practice scripts from different sessions.
 
 ## Setup
 
 ```bash
-pip install selenium pytest
+pip install -r requirements.txt
 ```
 
 You also need a browser (Chrome/Edge/Firefox) and its matching WebDriver.
@@ -27,7 +32,7 @@ You also need a browser (Chrome/Edge/Firefox) and its matching WebDriver.
 python3 checkbox.py
 ```
 
-> Note: keep credentials in environment variables, never hard-coded in scripts, and avoid committing personal data files or screenshots containing private information.
+> Note: keep credentials in environment variables, never hard-coded in scripts, and avoid committing personal data files (contacts, spreadsheets, databases, screenshots) - see `.gitignore`.
 
 ## Tech
 
