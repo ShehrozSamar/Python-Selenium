@@ -38,8 +38,10 @@ def email():
 
         msg.attach(MIMEText(body,'text'))
 
-        my_email = 'coursesinfo9@gmail.com'
-        password = 'ubgdmmxzdycfheew'
+        import os
+        my_email = os.environ.get("GMAIL_ADDRESS")  # set via environment variable, never commit
+        import os
+        password = os.environ.get("GMAIL_APP_PASSWORD")  # set via environment variable, never commit
 
         connection = smtplib.SMTP('smtp.gmail.com', 587)
         connection.starttls()

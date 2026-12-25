@@ -6,8 +6,10 @@ import time
 import os
 
 # ---------- CONFIG ----------
-USERNAME = "hamadliaa3@gmail.com"
-PASSWORD = "9e3LyV8h5KkunyK"
+import os
+USERNAME = os.environ.get("INSTAGRAM_USERNAME")  # set via environment variable, never commit
+import os
+PASSWORD = os.environ.get("INSTAGRAM_PASSWORD")  # set via environment variable, never commit
 IMAGE_PATH = os.path.abspath(r"E:\Python\Selenium\post.jpg")
 CAPTION = "This is an auto-post from Python! 🚀"
 

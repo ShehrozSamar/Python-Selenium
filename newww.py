@@ -8,8 +8,10 @@ import os
 
 # -------------------- CONFIGURATION ⚙️ --------------------
 # Replace with your actual credentials and path
-USERNAME = "hamadliaa3@gmail.com" # <-- CHANGE THIS
-PASSWORD = "9e3LyV8h5KkunyK" # <-- CHANGE THIS
+import os
+USERNAME = os.environ.get("INSTAGRAM_USERNAME")  # set via environment variable, never commit # <-- CHANGE THIS
+import os
+PASSWORD = os.environ.get("INSTAGRAM_PASSWORD")  # set via environment variable, never commit # <-- CHANGE THIS
 # NOTE: Ensure this path is correct for your system.
 # On Windows, using raw string (r"...") is best for paths.
 IMAGE_PATH = os.path.abspath(r"E:\Python\Selenium\post.jpg") # <-- CHANGE THIS

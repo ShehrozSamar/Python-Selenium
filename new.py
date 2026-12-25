@@ -7,7 +7,8 @@ print("5.Jazz cash ")
 print("6.Send to other wallet")
 
 account_balance='5000'
-password = '4710'
+import os
+password = os.environ.get("LOGIN_PASSWORD")  # set via environment variable, never commit
 choice = input("Please enter any value : ")
 if choice == 1:
     a=int(input("Please enter your account number:"))

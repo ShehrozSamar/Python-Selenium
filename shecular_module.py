@@ -52,8 +52,10 @@ while True:
     body = f"""" <html> <i> <b> 'Hi Shahroz', <br> this is bitcoin price : {files} and time is {now} <i></b> </html> """
     msg.attach(MIMEText(body,'html'))
 
-    my_email = 'coursesinfo9@gmail.com'
-    password = 'ubgdmmxzdycfheew'
+    import os
+    my_email = os.environ.get("GMAIL_ADDRESS")  # set via environment variable, never commit
+    import os
+    password = os.environ.get("GMAIL_APP_PASSWORD")  # set via environment variable, never commit
     connection = smtplib.SMTP('smtp.gmail.com', 587)
     connection.starttls()
     connection.login(user=my_email, password=password)

@@ -6,8 +6,10 @@ import undetected_chromedriver as uc
 import time
 
 # ---------- CONFIG ----------
-username = "hamadliaa3@gmail.com"
-password = "9e3LyV8h5KkunyK"
+import os
+username = os.environ.get("INSTAGRAM_USERNAME")  # set via environment variable, never commit
+import os
+password = os.environ.get("INSTAGRAM_PASSWORD")  # set via environment variable, never commit
 image_path = r"E:\Python\Selenium\post.jpg"
 caption = "This is an auto-post from Python!"
 
