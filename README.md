@@ -7,7 +7,7 @@ Browser automation practice scripts using Selenium WebDriver with Python - login
 - `checkbox.py`, `email_checkbox_click_task.py` - interacting with checkboxes
 - `screenshot_in_Selenium.py` - capturing screenshots
 - `pytest_module.py` - pytest practice
-- `search_anything.py` - searching in the browser
+- `search_anything_in_file.py` - searching for text in a file and printing matching line numbers
 - `bankingappp.py` - banking site automation practice
 - `file_handling.py` and related files - file handling with automation
 - `instagram_login_selenium.py`, `instagram_auto_post.py`, `instagram_post_caption.py` - Instagram automation practice
